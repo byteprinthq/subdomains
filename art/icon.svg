@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A signpost: every board is a name that leads to its place. -->
+  <path d="M256 200v248" stroke="#8a6547" stroke-width="44" stroke-linecap="round"/>
+  <path d="M172 470h168" stroke="#8a6547" stroke-width="36" stroke-linecap="round"/>
+  <path d="M116 56h232a32 32 0 0 1 24 11l72 78a22 22 0 0 1 0 30l-72 78a32 32 0 0 1-24 11H116a36 36 0 0 1-36-36V92a36 36 0 0 1 36-36z" transform="translate(0 -14) scale(1 .92)" fill="#3f9fd8"/>
+  <path d="M396 252H164a32 32 0 0 0-24 11l-72 70a22 22 0 0 0 0 30l72 70a32 32 0 0 0 24 11h232a36 36 0 0 0 36-36V288a36 36 0 0 0-36-36z" transform="translate(0 28) scale(1 .86)" fill="#f2b84b"/>
+  <g stroke-linecap="round" stroke-width="30">
+    <path d="M148 134h.1M206 134h122" stroke="#e9f6ff"/>
+    <path d="M364 327h.1M306 327H184" stroke="#6b4a12"/>
+  </g>
+</svg>

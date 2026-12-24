@@ -1,0 +1,55 @@
+{
+  "id": "subdomains",
+  "name": "Subdomains",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Players join at survival.example.com instead of an address with a port. People choose the name, the DNS records look after themselves.",
+  "provider": "Subdomains\\SubdomainsProvider",
+  "autoload": {
+    "Subdomains\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "subs",
+    "screens": [
+      {
+        "id": "main",
+        "area": "server",
+        "path": "subdomains",
+        "permission": [
+          "ext.subdomains.view"
+        ],
+        "when": { "runtime": true },
+        "nav": {
+          "label": "Subdomains",
+          "icon": "globe",
+          "order": 45
+        }
+      },
+      {
+        "id": "admin",
+        "area": "admin",
+        "path": "subdomains",
+        "nav": {
+          "label": "Subdomains",
+          "icon": "globe",
+          "order": 60
+        }
+      }
+    ]
+  },
+  "keywords": [
+    "dns",
+    "domains",
+    "minecraft",
+    "cloudflare"
+  ]
+}

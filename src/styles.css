@@ -1,0 +1,269 @@
+/* Classes start with subs: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(subs);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(subs);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* Words as they are written: the panel sets its buttons, labels and card titles in capitals. */
+:is(.subs-page, .subs-outer, .subs-egg) :is(button, a, label, h2, h3, legend, [data-part], [role='heading']),
+:is([role='dialog'], [role='alertdialog']):has(.subs-dialog) :is(button, label, h2, [data-part]) {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+/* The panel's quiet colour is hard to read on its cards. With more of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+:is(.subs-page, .subs-outer, .subs-egg, .subs-dialog) {
+    --subs-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+}
+:is(.subs-page, .subs-outer, .subs-dialog) :is(.subs\:text-muted-foreground, .subs-guide ol, [data-part='description']),
+.subs-egg .input-help:not(.error) {
+    color: var(--subs-quiet);
+}
+/* The close sign stands by itself, without a tile. */
+:is([role='dialog'], [role='alertdialog']):has(.subs-dialog) [data-part='close'] button {
+    min-width: 40px;
+    min-height: 40px;
+    border-color: transparent !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--muted-foreground);
+    transition: color 140ms;
+}
+:is([role='dialog'], [role='alertdialog']):has(.subs-dialog) [data-part='close'] button:hover {
+    color: var(--foreground);
+}
+/* The panel lays its dialogs and fields out from left to right. Around Arabic words they run the other way. */
+:is([role='dialog'], [role='alertdialog']):has(.subs-dialog[dir='rtl']) {
+    direction: rtl;
+    text-align: right;
+}
+:is([role='dialog'], [role='alertdialog']):has(.subs-dialog[dir='rtl']) [data-part='close'] {
+    right: auto;
+    left: 0;
+}
+:is(.subs-page [dir='rtl'], .subs-dialog[dir='rtl']) [data-ui='select'][data-part='trigger'] {
+    right: auto;
+    left: 0;
+}
+:is(.subs-page [dir='rtl'], .subs-dialog[dir='rtl']) [data-ui='select'][data-part='input'] {
+    padding-inline: 0.75rem 2.5rem;
+}
+.subs-page button:not([role]),
+[role='dialog']:has(.subs-dialog) button:not([role]),
+[role='alertdialog']:has(.subs-dialog) button:not([role]) {
+    min-height: 40px;
+}
+/* Between the part that scrolls and the buttons below it. */
+[role='dialog']:has(.subs-connect) [data-part='footer'] {
+    border-top: 1px solid var(--border);
+}
+.subs-live:empty {
+    margin-top: -20px;
+}
+/* On the Network page: above the page of the panel and as wide as that. */
+.subs-outer {
+    max-width: var(--layout-content-width, 1200px);
+    margin-inline: max(var(--layout-gutter, 1rem), (100% - var(--layout-content-width, 1200px)) / 2);
+    margin-top: var(--layout-page-spacing);
+}
+.subs-trials {
+    margin-top: 24px;
+}
+.subs-names {
+    display: grid;
+    transition: opacity 140ms ease-out;
+}
+.subs-names[data-old] {
+    opacity: 0.6;
+}
+.subs-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--border);
+    animation: subs-in 180ms ease-out;
+}
+.subs-name:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+.subs-name:last-child {
+    padding-bottom: 0;
+}
+.subs-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.subs-friends {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+}
+.subs-friends .subs-address {
+    font-size: 1rem;
+}
+/* The address itself, to press and copy. */
+.subs-address {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    min-width: 0;
+    min-height: 40px;
+    border-radius: 8px;
+    color: var(--foreground);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition: transform 140ms ease-out;
+}
+.subs-address:active {
+    transform: scale(0.985);
+}
+.subs-address-sign {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+    animation: subs-pop 160ms ease-out;
+}
+.subs-address:hover .subs-address-sign {
+    color: var(--foreground);
+}
+.subs-address:focus-visible,
+.subs-link:focus-visible,
+.subs-quiet-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.subs-dot {
+    position: relative;
+    top: -1px;
+}
+.subs-pulse {
+    animation: subs-pulse 1.4s ease-in-out infinite;
+}
+/* Name and domain read as one address. */
+.subs-typed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    max-width: 640px;
+}
+.subs-suffix {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+@media (max-width: 560px) {
+    .subs-typed {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (min-width: 561px) {
+    .subs-typed:has(#subs-domain) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+.subs-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    border-radius: 6px;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--subs-quiet);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 140ms ease-out;
+    font-weight: 500;
+}
+.subs-link:hover {
+    text-decoration-color: currentColor;
+}
+.subs-quiet-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.subs-quiet-link {
+    border-radius: 4px;
+    color: var(--foreground);
+}
+@media (max-width: 47.99rem) {
+    .subs-quiet-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+    }
+}
+.subs-guide {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.subs-guide ol {
+    display: grid;
+    gap: 6px;
+    padding-inline-start: 18px;
+    list-style: decimal;
+    color: var(--muted-foreground);
+}
+.subs-step,
+.subs-in {
+    animation: subs-in 180ms ease-out;
+}
+/* Follows the window only while there is something to save. */
+.subs-save[data-changed] {
+    position: sticky;
+    z-index: 5;
+    bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    animation: subs-in 180ms ease-out;
+}
+.subs-save {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    border-radius: 12px;
+}
+@keyframes subs-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+}
+@keyframes subs-pop {
+    from {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+}
+@keyframes subs-pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .subs-name,
+    .subs-step,
+    .subs-in,
+    .subs-save[data-changed],
+    .subs-pulse,
+    .subs-address-sign {
+        animation: none;
+    }
+    .subs-names,
+    .subs-address {
+        transition: none;
+    }
+}
