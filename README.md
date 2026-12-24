@@ -2,6 +2,8 @@
 
 People give their server a name such as `survival.example.com`, and players join with that instead of an address with a port.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The page Subdomains of the server Survival with a name that works](art/page.webp)
 
 ## What you get
@@ -152,11 +154,14 @@ in the database. Switch it on first.
 `tests/up.sh <panel>` starts the pretended providers beside a test panel and points it to them, `tests/run.sh <panel> units`, `providers` and `panel` run the tests,
 `tests/down.sh <panel>` puts the panel back. Never do this with a panel in use.
 
-By Zrzur.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
