@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- A signpost: every board is a name that leads to its place. -->
-  <path d="M256 200v248" stroke="#8a6547" stroke-width="44" stroke-linecap="round"/>
-  <path d="M172 470h168" stroke="#8a6547" stroke-width="36" stroke-linecap="round"/>
-  <path d="M116 56h232a32 32 0 0 1 24 11l72 78a22 22 0 0 1 0 30l-72 78a32 32 0 0 1-24 11H116a36 36 0 0 1-36-36V92a36 36 0 0 1 36-36z" transform="translate(0 -14) scale(1 .92)" fill="#3f9fd8"/>
-  <path d="M396 252H164a32 32 0 0 0-24 11l-72 70a22 22 0 0 0 0 30l72 70a32 32 0 0 0 24 11h232a36 36 0 0 0 36-36V288a36 36 0 0 0-36-36z" transform="translate(0 28) scale(1 .86)" fill="#f2b84b"/>
-  <g stroke-linecap="round" stroke-width="30">
-    <path d="M148 134h.1M206 134h122" stroke="#e9f6ff"/>
-    <path d="M364 327h.1M306 327H184" stroke="#6b4a12"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><rect x="58" y="8" width="12" height="112" rx="6" fill="#575199"/><path d="M24 16H88a10 10 0 0 1 7 3L112 36a5 5 0 0 1 0 7L95 58a10 10 0 0 1-7 3H24a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10Z" fill="#F2AB62"/><rect x="30" y="34" width="44" height="9" rx="4.5" fill="#FFF1E0"/><path d="M104 68H42a10 10 0 0 0-7 3L20 86a5 5 0 0 0 0 7L35 107a10 10 0 0 0 7 3H104a10 10 0 0 0 10-10V78a10 10 0 0 0-10-10Z" fill="#8E87E0"/><rect x="52" y="85" width="44" height="9" rx="4.5" fill="#EAE6FC"/></svg>
