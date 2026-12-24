@@ -129,7 +129,10 @@ final class Ovh extends Provider
     protected function trouble(Response $answer): Trouble
     {
         $trouble = parent::trouble($answer);
+        // For a key it does not know at all there is no errorCode, only a sentence.
+        $wrong = in_array($answer->json('errorCode'), ['INVALID_KEY', 'INVALID_CREDENTIAL', 'NOT_CREDENTIAL', 'INVALID_SIGNATURE'], true)
+            || in_array($answer->json('message'), ['This application key is invalid', 'This credential does not exist'], true);
 
-        return in_array($answer->json('errorCode'), ['INVALID_KEY', 'INVALID_CREDENTIAL', 'NOT_CREDENTIAL', 'INVALID_SIGNATURE'], true) ? new Trouble('key', $trouble->said) : $trouble;
+        return $wrong ? new Trouble('key', $trouble->said) : $trouble;
     }
 }

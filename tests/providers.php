@@ -96,7 +96,7 @@ foreach (Provider::ALL as $id => $class) {
     $before = count($control()['records']);
     $is("$id good key", ['remove', null], $steps('good-key-1234'));
     $is("$id leaves nothing", $before, count($control()['records']));
-    $is("$id wrong key", ['find', $id === 'ovh' ? 'rights' : 'key'], $steps('wrong-key-1234'));
+    $is("$id wrong key", ['find', 'key'], $steps('wrong-key-1234'));
     $is("$id reads only", ['write', 'rights'], $steps('read-key-1234'));
     $is("$id sees no zone", ['find', 'zone'], $steps('else-key-1234'));
     $is("$id other domain", ['find', 'zone'], $steps('good-key-1234', 'unknown.test'));
@@ -161,6 +161,11 @@ $is('ovh not our zone', 'rights', $why(fn () => $ovh()->zone('other.test')));
 foreach (['INVALID_CREDENTIAL' => 403, 'INVALID_KEY' => 403, 'INVALID_SIGNATURE' => 400] as $code => $status) {
     $fake($time + ['*' => Http::response(['errorCode' => $code, 'message' => 'no'], $status)]);
     $is("ovh $code", 'key', $why(fn () => $ovh()->zone('games.test')));
+}
+// What OVHcloud really answers to a made-up application key has no errorCode at all.
+foreach (['This application key is invalid', 'This credential does not exist'] as $message) {
+    $fake($time + ['*' => Http::response(['class' => 'Client::Forbidden', 'message' => $message], 403)]);
+    $is("ovh $message", 'key', $why(fn () => $ovh()->zone('games.test')));
 }
 $hetzner = fn (): Provider => new (Provider::ALL['hetzner'])(['token' => 'x']);
 foreach ([['resource_limit_exceeded', 403, 'full'], ['conflict', 409, 'busy'], ['uniqueness_error', 409, 'taken'], ['forbidden', 403, 'rights']] as [$code, $status, $want]) {
