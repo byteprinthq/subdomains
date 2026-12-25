@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Tes modifications ne sont pas enregistrées. Quitter la page ?',
     'title' => 'Sous-domaines',
     'menu' => 'Sous-domaines',
     'description' => 'Les joueurs se connectent avec un nom comme survival.example.com au lieu d’une adresse avec un port.',

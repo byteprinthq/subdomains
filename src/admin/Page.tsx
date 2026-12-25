@@ -8,6 +8,7 @@ import Connect from './Connect';
 import Overview, { Leave } from './Overview';
 import Settings from './Settings';
 import Trials from './Trials';
+import { useStep } from '../step';
 
 type Opened = { what: 'add' } | { what: 'key' | 'delete' | 'settings'; id: number };
 
@@ -16,15 +17,27 @@ export default function Page() {
     // The guide of the dialog is there when it opens, so nothing jumps.
     useGroup('providers', 'cloudflare.one');
     const { data, error, isFetching, refetch } = useSetup();
-    const [opened, setOpened] = useState<Opened | null>(null);
+    const [dialog, setDialog] = useState<Opened | null>(null);
+    // The settings of a domain are a step of the browser, a dialog is not.
+    const [rules, setRules] = useStep<number | null>(null, (id) => String(id ?? ''), Number, 'domain');
+    const opened: Opened | null = rules !== null ? { what: 'settings', id: rules } : dialog;
+    const setOpened = (next: Opened) => {
+        setDialog(next.what === 'settings' ? null : next);
+        if (next.what === 'settings') setRules(next.id);
+    };
     const domain = opened && 'id' in opened ? data?.domains.find((one) => one.id === opened.id) : undefined;
-    const close = () => setOpened(null);
+    const close = () => (rules !== null ? setRules(null) : setDialog(null));
+    const back = (
+        <Button isSecondary onClick={close}>
+            {t('admin.back')}
+        </Button>
+    );
     const add = <Button onClick={() => setOpened({ what: 'add' })}>{t('admin.add')}</Button>;
 
     return (
         <PageContentBlock title={t('title')} className='subs-page'>
             <div dir={dir}>
-                <PageHeading title={opened?.what === 'settings' && domain ? domain.shown : t('title')} description={opened?.what === 'settings' ? t('admin.settings_about') : t('admin.about')} actions={data?.domains.length && opened?.what !== 'settings' ? add : undefined} />
+                <PageHeading title={opened?.what === 'settings' && domain ? domain.shown : t('title')} description={opened?.what === 'settings' && domain ? t('admin.settings_about') : t('admin.about')} actions={opened?.what === 'settings' && domain ? back : data?.domains.length ? add : undefined} />
                 {!ready || (!data && !error) ? (
                     <Card>
                         <Loading />
@@ -58,7 +71,7 @@ export default function Page() {
                         <Away away={data.away} />
                     </div>
                 )}
-                {data && opened?.what !== 'settings' && data.trials.length > 0 && <Trials trials={data.trials} />}
+                {data && !(opened?.what === 'settings' && domain) && data.trials.length > 0 && <Trials trials={data.trials} />}
                 {data && opened?.what === 'add' && <Connect providers={data.providers} onClose={close} onDone={(made) => void refresh().then(() => setOpened({ what: 'settings', id: made.id }))} />}
                 {data && opened?.what === 'key' && domain && <Connect providers={data.providers} domain={domain} onClose={close} onDone={close} />}
                 {opened?.what === 'delete' && domain && <Delete domain={domain} onClose={close} />}

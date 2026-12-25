@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Tus cambios no están guardados. ¿Salir de la página?',
     'title' => 'Subdominios',
     'menu' => 'Subdominios',
     'description' => 'Los jugadores entran con un nombre como survival.example.com en vez de una dirección con puerto.',

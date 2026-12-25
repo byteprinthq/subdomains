@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'You have unsaved changes. Leave this page?',
     'title' => 'Subdomains',
     'menu' => 'Subdomains',
     'description' => 'Players join at a name such as survival.example.com instead of an address with a port.',

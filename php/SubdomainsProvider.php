@@ -32,7 +32,10 @@ final class SubdomainsProvider extends ExtensionProvider
             'delete' => (string) trans('ext-subdomains::rights.delete'),
         ]);
         $this->registerFields(Egg::class, EggFields::class);
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([RepairCommand::class]);
         $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('subdomains:repair')->everyMinute()->when(fn () => Keeper::waits())->withoutOverlapping(15)->runInBackground());
 

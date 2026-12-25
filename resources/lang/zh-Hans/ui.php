@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => '你的更改尚未保存。要离开页面吗？',
     'title' => '子域名',
     'menu' => '子域名',
     'description' => '玩家使用 survival.example.com 这样的名称加入，无需输入带端口的地址。',

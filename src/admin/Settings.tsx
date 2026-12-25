@@ -3,6 +3,7 @@ import { type ReactNode, useState } from 'react';
 import { Field } from '../parts';
 import { refusalOf, useWords } from '../words';
 import { changeDomain, type Domain, refresh, type Rules, type Setup } from './api';
+import { freely, letGo, sure } from '../step';
 
 /** What people may do with one domain. Opened with values that work. */
 export default function Settings({ domain, setup, onClose }: { domain: Domain; setup: Setup; onClose: () => void }) {
@@ -14,7 +15,7 @@ export default function Settings({ domain, setup, onClose }: { domain: Domain; s
     const set = (more: Partial<Rules>) => setRules((before) => ({ ...before, ...more }));
     const now: Rules = { ...rules, blocked: words.split('\n').map((word) => word.trim()).filter(Boolean) };
     const isChanged = JSON.stringify(now) !== JSON.stringify(domain.rules);
-    useNavigationBlocker(isChanged && !busy);
+    useNavigationBlocker(() => isChanged && !busy && !freely(), { confirm: sure(t('leave_page')) });
     const nodes = setup.nodes.filter((node) => rules.nodes.length === 0 || rules.nodes.includes(node.id));
 
     const save = async () => {
@@ -24,6 +25,7 @@ export default function Settings({ domain, setup, onClose }: { domain: Domain; s
             await changeDomain(domain.id, { rules: now });
             toast.success(t('admin.saved'));
             await refresh();
+            letGo();
             onClose();
         } catch (error) {
             const found = (error as { response?: { data?: { errors?: { detail?: string; meta?: { source_field?: string } }[] } } }).response?.data?.errors ?? [];

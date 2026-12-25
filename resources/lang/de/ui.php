@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Deine Änderungen sind nicht gespeichert. Seite verlassen?',
     'title' => 'Subdomains',
     'menu' => 'Subdomains',
     'description' => 'Spieler treten über einen Namen wie survival.example.com bei statt über eine Adresse mit Port.',
