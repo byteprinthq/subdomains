@@ -125,7 +125,7 @@ return [
         'key_stays' => 'Leave it empty to keep the one that is stored.',
         'key_changed' => 'The new key works and is in use.',
         'added' => ':domain is ready.',
-        'test_about' => 'The test makes one record called byteprint-test and removes it again.',
+        'test_about' => 'The test makes one record called bloxent-test and removes it again.',
         'test_add' => 'Test and add',
         'test_save' => 'Test and save',
         'left' => 'The record :host may still be at the provider. We keep trying to remove it.',

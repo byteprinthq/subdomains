@@ -38,7 +38,7 @@ final class Trial extends Model
     public static function start(string $provider, array $keys, Zone $zone, string $domain): self
     {
         // Should the process die in the middle, the schedule finds it.
-        return self::query()->create(['provider' => $provider, 'keys' => $keys, 'zone' => (array) $zone, 'domain' => $domain, 'host' => 'byteprint-test-'.bin2hex(random_bytes(8)).".$domain", 'due_at' => now()->addMinutes(3)]);
+        return self::query()->create(['provider' => $provider, 'keys' => $keys, 'zone' => (array) $zone, 'domain' => $domain, 'host' => 'bloxent-test-'.bin2hex(random_bytes(8)).".$domain", 'due_at' => now()->addMinutes(3)]);
     }
 
     public function area(): Zone

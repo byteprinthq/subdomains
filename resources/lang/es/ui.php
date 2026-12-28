@@ -125,7 +125,7 @@ return [
         'key_stays' => 'Déjalo vacío para conservar la guardada.',
         'key_changed' => 'La nueva clave funciona y ya se usa.',
         'added' => ':domain está listo.',
-        'test_about' => 'La prueba crea un registro llamado byteprint-test y lo quita después.',
+        'test_about' => 'La prueba crea un registro llamado bloxent-test y lo quita después.',
         'test_add' => 'Probar y añadir',
         'test_save' => 'Probar y guardar',
         'left' => 'Puede que el registro :host siga en el proveedor. Seguimos intentando quitarlo.',

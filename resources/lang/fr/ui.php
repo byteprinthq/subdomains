@@ -125,7 +125,7 @@ return [
         'key_stays' => 'Laissez vide pour garder celle qui est enregistrée.',
         'key_changed' => 'La nouvelle clé fonctionne et elle est utilisée.',
         'added' => ':domain est prêt.',
-        'test_about' => 'Le test crée un enregistrement nommé byteprint-test puis le supprime.',
+        'test_about' => 'Le test crée un enregistrement nommé bloxent-test puis le supprime.',
         'test_add' => 'Tester et ajouter',
         'test_save' => 'Tester et enregistrer',
         'left' => 'L’enregistrement :host est peut-être encore chez le fournisseur. Nous continuons d’essayer de le supprimer.',

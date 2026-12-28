@@ -30,11 +30,11 @@ final class Check
                 }
             },
             'read' => function () use ($dns, $domain, &$zone): void {
-                $dns->at($zone, "byteprint-test.$domain");
+                $dns->at($zone, "bloxent-test.$domain");
             },
             'write' => function () use ($dns, $provider, $keys, $domain, &$zone, &$trial): void {
                 $trial = Trial::start($provider, $keys, $zone, $domain);
-                $dns->create($zone, new Rec('A', $trial->host, Trial::ADDRESS, max(300, $zone->least), mark: 'Byteprint Subdomains, test'));
+                $dns->create($zone, new Rec('A', $trial->host, Trial::ADDRESS, max(300, $zone->least), mark: 'Bloxent Subdomains, test'));
             },
             'remove' => function () use ($dns, &$trial): void {
                 $trial->clear($dns);

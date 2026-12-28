@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are
+- The line "Bloxent by Zrzur" stands on every page of this extension and has to stay: without it the extensions of Bloxent stop until it is back. The panel goes on, and nothing is deleted or sent
+- A fingerprint of its own shows that the extension is ours
+- The short record that a test of a key makes and takes away again begins with `bloxent-test`
+
 ## 1.0.2
 
 - The settings of a domain have a way back at their top, and the browser's back button leads to the domains instead of leaving the page.

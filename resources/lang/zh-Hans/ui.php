@@ -125,7 +125,7 @@ return [
         'key_stays' => '留空则保留已保存的密钥。',
         'key_changed' => '新密钥有效，已开始使用。',
         'added' => ':domain 已就绪。',
-        'test_about' => '测试会创建一条名为 byteprint-test 的记录，然后将其移除。',
+        'test_about' => '测试会创建一条名为 bloxent-test 的记录，然后将其移除。',
         'test_add' => '测试并添加',
         'test_save' => '测试并保存',
         'left' => '记录 :host 可能仍在服务商处。我们会继续尝试移除。',

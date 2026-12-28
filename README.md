@@ -2,7 +2,7 @@
 
 People give their server a name such as `survival.example.com`, and players join with that instead of an address with a port.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The page Subdomains of the server Survival with a name that works](art/page.webp)
 
@@ -72,15 +72,15 @@ All names in one list with search, and one button that takes every record away.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/subdomains/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/subdomains/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/subdomains
+    blx install https://github.com/bloxent/subdomains
 
 The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
@@ -121,7 +121,7 @@ Domains and their keys are only for administrators. Keys are stored encrypted an
 
 Only what is needed for the records, only to the provider you chose, only from the panel and never from a browser:
 
-- The key, the names, the addresses they lead to and the port. At Cloudflare, Porkbun and Hetzner also a note such as "Byteprint Subdomains, name 12, 5f0c..." at each record.
+- The key, the names, the addresses they lead to and the port. At Cloudflare, Porkbun and Hetzner also a note such as "Bloxent Subdomains, name 12, 5f0c..." at each record.
 - `api.cloudflare.com`, `desec.io`, `api.hetzner.cloud`, `api.digitalocean.com`, `api.porkbun.com`, `eu.api.ovh.com`, or the address of your PowerDNS. That address needs `https`, because the key may do everything there. `http` works only for a server on the
   same machine (`localhost`, `127.0.0.1`, `host.docker.internal`) and only after you allowed it: the key is then sent as readable text.
 - DNS questions to the name servers of your domain while somebody looks at a page.
@@ -143,29 +143,29 @@ Names in DNS are public. Anybody can see where they lead.
 - OVHcloud does not give a list with all records, so the comparison asks for each name.
 - A copy of your panel with the same database, for example for trying things out, would look after the same records. Take the domains out of the copy first.
 - The provider pages in the guide are in English, as the providers name their buttons.
-- The panel's own activity page shows its sentences only in English. For any other language it needs the extension [Languages](https://github.com/byteprinthq/languages); the pages of this extension do not.
+- The panel's own activity page shows its sentences only in English. For any other language it needs the extension [Languages](https://github.com/bloxent/languages); the pages of this extension do not.
 
 ## Remove it
 
-    byp remove subdomains
+    blx remove subdomains
 
 This deletes the keys, the names and every table from the panel, but the DNS records stay at your provider, so that people still reach their servers. If they should go too, press
 "Take all records away" under Admin, Subdomains first. It says how many there are and asks before it starts, goes on in the background and shows what the provider did not let it remove.
 New names are switched off meanwhile. Wait until the page says that no record is left.
 
-`byp off subdomains` deletes nothing: the names go on working, but no longer follow changes. Do not remove the extension while it is off, or its tables with the encrypted keys stay
+`blx off subdomains` deletes nothing: the names go on working, but no longer follow changes. Do not remove the extension while it is off, or its tables with the encrypted keys stay
 in the database. Switch it on first.
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 `tests/up.sh <panel>` starts the pretended providers beside a test panel and points it to them, `tests/run.sh <panel> units`, `providers` and `panel` run the tests,
 `tests/down.sh <panel>` puts the panel back. Never do this with a panel in use.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -179,3 +179,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

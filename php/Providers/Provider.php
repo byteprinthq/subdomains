@@ -94,7 +94,7 @@ abstract class Provider
      */
     protected function send(string $method, string $url, array $more = []): Response
     {
-        $headers = ($more['headers'] ?? []) + ['User-Agent' => 'Byteprint-Subdomains/1.0', 'Accept' => 'application/json'];
+        $headers = ($more['headers'] ?? []) + ['User-Agent' => 'Bloxent-Subdomains/1.0', 'Accept' => 'application/json'];
         unset($more['headers']);
         try {
             $answer = Http::withHeaders($headers)->timeout(15)->connectTimeout(5)

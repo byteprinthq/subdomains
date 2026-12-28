@@ -125,7 +125,7 @@ return [
         'key_stays' => 'Leer lassen, um den gespeicherten zu behalten.',
         'key_changed' => 'Der neue Schlüssel funktioniert und wird benutzt.',
         'added' => ':domain ist bereit.',
-        'test_about' => 'Der Test legt einen Eintrag namens byteprint-test an und entfernt ihn wieder.',
+        'test_about' => 'Der Test legt einen Eintrag namens bloxent-test an und entfernt ihn wieder.',
         'test_add' => 'Testen und hinzufügen',
         'test_save' => 'Testen und speichern',
         'left' => 'Der Eintrag :host ist vielleicht noch beim Anbieter. Wir versuchen weiter, ihn zu entfernen.',

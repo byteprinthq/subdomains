@@ -181,7 +181,7 @@ final class Keeper
         }
         foreach ($missing as $rec) {
             // Nothing stands there. Written down first: should the answer get lost, we know that we were about to make it.
-            $mark = "Byteprint Subdomains, name $name->id, ".bin2hex(random_bytes(8));
+            $mark = "Bloxent Subdomains, name $name->id, ".bin2hex(random_bytes(8));
             $one = $name->made()->create(['type' => $rec->type, 'host' => $rec->host, 'content' => $rec->content, 'ttl' => $rec->ttl, 'mark' => $mark]);
             try {
                 $one->update(['remote' => $dns->create($zone, $rec->marked($mark))]);
