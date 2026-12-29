@@ -116,10 +116,10 @@ final class Ovh extends Provider
         $now = (string) (time() + Cache::remember('subdomains:ovh:clock', 3600, fn (): int => (int) $this->send('GET', 'https://eu.api.ovh.com/1.0/auth/time')->body() - time()));
         $answer = $this->send($method, $url, ($body === '' ? [] : ['body' => $body]) + ['headers' => [
             'Content-Type' => 'application/json',
-            'X-Ovh-Application' => $this->keys['key'],
-            'X-Ovh-Consumer' => $this->keys['consumer'],
+            'X-Ovh-Application' => $this->key('key'),
+            'X-Ovh-Consumer' => $this->key('consumer'),
             'X-Ovh-Timestamp' => $now,
-            'X-Ovh-Signature' => '$1$'.sha1(implode('+', [$this->keys['token'], $this->keys['consumer'], $method, $url, $body, $now])),
+            'X-Ovh-Signature' => '$1$'.sha1(implode('+', [$this->key('token'), $this->key('consumer'), $method, $url, $body, $now])),
         ]]);
 
         return (array) $answer->json();

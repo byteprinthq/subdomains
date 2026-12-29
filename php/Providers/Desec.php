@@ -65,7 +65,7 @@ final class Desec extends Sets
 
     private function ask(string $method, string $path, array $query = [], ?array $json = null): Response
     {
-        return $this->send($method, self::API.$path, ($query === [] ? [] : ['query' => $query]) + ($json === null ? [] : ['json' => $json]) + ['headers' => ['Authorization' => 'Token '.$this->keys['token']]]);
+        return $this->send($method, self::API.$path, ($query === [] ? [] : ['query' => $query]) + ($json === null ? [] : ['json' => $json]) + ['headers' => ['Authorization' => 'Token '.$this->key('token')]]);
     }
 
     protected function said(Response $answer): string

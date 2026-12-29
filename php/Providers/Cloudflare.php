@@ -103,7 +103,7 @@ final class Cloudflare extends Provider
     {
         // A token of an account (cfat_) is checked under its account, which we do not learn from a refusal. It is not called wrong:
         // Cloudflare's own words, shown beside ours, say what it was.
-        if (str_starts_with($this->keys['token'], 'cfat_')) {
+        if (str_starts_with($this->key('token'), 'cfat_')) {
             return true;
         }
         try {
@@ -120,7 +120,7 @@ final class Cloudflare extends Provider
     /** @return array<string, mixed> */
     private function ask(string $method, string $path, array $query = [], ?array $json = null): array
     {
-        $answer = $this->send($method, self::API.$path, array_filter(['query' => $query, 'json' => $json]) + ['headers' => ['Authorization' => 'Bearer '.$this->keys['token']]]);
+        $answer = $this->send($method, self::API.$path, array_filter(['query' => $query, 'json' => $json]) + ['headers' => ['Authorization' => 'Bearer '.$this->key('token')]]);
         if ($answer->json('success') !== true) {
             throw $this->trouble($answer);
         }

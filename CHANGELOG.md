@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- A domain whose key is missing in the database, such as after a copy was brought back, says that its key is not known instead of leaving a failure in the log
+
 ## 1.0.3
 
 - Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are

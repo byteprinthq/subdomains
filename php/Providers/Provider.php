@@ -38,6 +38,12 @@ abstract class Provider
     /** @param array<string, string> $keys */
     final public function __construct(protected readonly array $keys) {}
 
+    /** Nobody can save a domain without its keys, but a copy of the database that was brought back may have one: that is said, and is no fault of the code. */
+    protected function key(string $field): string
+    {
+        return ($this->keys[$field] ?? '') !== '' ? $this->keys[$field] : throw new Trouble('key');
+    }
+
     /** The zone with exactly this name, or null when this key does not reach one. */
     abstract protected function find(string $name): ?Zone;
 

@@ -83,7 +83,7 @@ final class PowerDns extends Sets
     /** @return array<string, mixed> */
     private function ask(string $method, string $path, array $query = [], ?array $json = null): array
     {
-        $base = rtrim($this->keys['url'], '/');
+        $base = rtrim($this->key('url'), '/');
         if (self::refusal($this->keys) !== null) {
             throw new Trouble('plain');
         }
@@ -92,6 +92,6 @@ final class PowerDns extends Sets
             throw new Trouble('away');
         }
 
-        return (array) $this->send($method, "$base/api/v1/servers/localhost/zones$path", array_filter(['query' => $query, 'json' => $json]) + ['headers' => ['X-API-Key' => $this->keys['token']]])->json();
+        return (array) $this->send($method, "$base/api/v1/servers/localhost/zones$path", array_filter(['query' => $query, 'json' => $json]) + ['headers' => ['X-API-Key' => $this->key('token')]])->json();
     }
 }

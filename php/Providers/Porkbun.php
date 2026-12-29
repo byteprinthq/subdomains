@@ -90,7 +90,7 @@ final class Porkbun extends Provider
     /** @return array<string, mixed> */
     private function ask(string $path, array $body = []): array
     {
-        $answer = $this->send('POST', self::API.$path, ['json' => ['apikey' => $this->keys['key'], 'secretapikey' => $this->keys['token']] + $body]);
+        $answer = $this->send('POST', self::API.$path, ['json' => ['apikey' => $this->key('key'), 'secretapikey' => $this->key('token')] + $body]);
         if ($answer->json('status') !== 'SUCCESS') {
             throw $this->trouble($answer);
         }

@@ -132,6 +132,6 @@ final class Hetzner extends Sets
     /** @return array<string, mixed> */
     private function call(string $method, string $path, array $query = [], ?array $json = null): array
     {
-        return (array) $this->send($method, self::API.$path, array_filter(['query' => $query, 'json' => $json]) + ['headers' => ['Authorization' => 'Bearer '.$this->keys['token']]])->json();
+        return (array) $this->send($method, self::API.$path, array_filter(['query' => $query, 'json' => $json]) + ['headers' => ['Authorization' => 'Bearer '.$this->key('token')]])->json();
     }
 }

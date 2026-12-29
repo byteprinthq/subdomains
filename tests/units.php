@@ -104,5 +104,18 @@ for ($n = 0; $n < 3000; $n++) {
 }
 $is('3000 broken answers', true, true);
 
+// A domain without its keys, as after a copy of the database: an answer that we have words for, and nobody is asked.
+foreach (Subdomains\Providers\Provider::ALL as $id => $class) {
+    foreach (['none' => [], 'empty' => array_map(fn (): string => '', $class::FIELDS)] as $kind => $keys) {
+        try {
+            (new $class($keys))->zone('example.com');
+            $got = 'nothing';
+        } catch (Throwable $thrown) {
+            $got = $thrown instanceof Subdomains\Trouble ? $thrown->why : $thrown::class.' '.$thrown->getMessage();
+        }
+        $is("$id, keys: $kind", 'key', $got);
+    }
+}
+
 echo "$asked questions, ", $wrong ? "$wrong wrong" : 'all right', "\n";
 exit($wrong ? 1 : 0);
