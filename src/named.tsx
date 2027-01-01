@@ -54,9 +54,9 @@ function Line({ own }: { own: RefObject<HTMLParagraphElement | null> }) {
         <p ref={own} dir='ltr' data-byteprint-named={MARK} className='py-6 text-center text-xs text-muted-foreground'>
             Bloxent by{' '}
             <a href={LINK} target='_blank' rel='noopener noreferrer' className='underline-offset-4 hover:text-foreground hover:underline'>
-                Zrzur
+                zrzur.com
             </a>{' '}
-            &copy; 2026
+            &copy; {new Date().getFullYear()}
         </p>
     );
 }

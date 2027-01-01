@@ -8,6 +8,7 @@ const pages: Record<string, string> = {
     cloudflare: 'https://dash.cloudflare.com/profile/api-tokens',
     desec: 'https://desec.io/tokens',
     hetzner: 'https://console.hetzner.com/projects',
+    bunny: 'https://dash.bunny.net',
     digitalocean: 'https://cloud.digitalocean.com/account/api/tokens',
     porkbun: 'https://porkbun.com/account/api',
     ovh: 'https://eu.api.ovh.com/createToken/',

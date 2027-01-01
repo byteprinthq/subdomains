@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- bunny.net as a provider
+
+## 1.0.5
+
+- Boxes, fields and state colours follow the design of the panel, so every page looks like one piece.
+
 ## 1.0.4
 
 - A domain whose key is missing in the database, such as after a copy was brought back, says that its key is not known instead of leaving a failure in the log

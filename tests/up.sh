@@ -2,9 +2,9 @@
 # up.sh <panel>: starts the pretended providers (dns.py) beside a test panel and lets the panel take them for the real ones.
 # down.sh <panel> undoes all of it. Only for a test panel: afterwards it cannot reach the real providers.
 set -e; cd "$(dirname "$0")"; export MSYS_NO_PATHCONV=1
-panel=$1-panel-1; hosts="api.cloudflare.com desec.io api.hetzner.cloud api.digitalocean.com api.porkbun.com eu.api.ovh.com"
+panel=$1-panel-1; hosts="api.cloudflare.com desec.io api.hetzner.cloud api.digitalocean.com api.porkbun.com eu.api.ovh.com api.bunny.net"
 docker rm -f "$1-dns" >/dev/null 2>&1 || true
-docker exec "$panel" sh -c "mkdir -p /tmp/subs-dns && cd /tmp/subs-dns && [ -f ca.pem ] || { cd /tmp/subs-dns && openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj '/CN=Bloxent test' -keyout ca.key -out ca.pem &&
+docker exec "$panel" sh -c "mkdir -p /tmp/subs-dns && cd /tmp/subs-dns && [ -f ca.pem ] && grep -q api.bunny.net names || { cd /tmp/subs-dns && openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj '/CN=Bloxent test' -keyout ca.key -out ca.pem &&
   openssl req -newkey rsa:2048 -nodes -subj '/CN=providers.test' -keyout key.pem -out ask.pem && echo 'subjectAltName=$(echo $hosts | sed 's/[^ ]*/DNS:&/g; s/ /,/g'),DNS:providers.test' > names &&
   openssl x509 -req -in ask.pem -CA ca.pem -CAkey ca.key -CAcreateserial -days 30 -extfile names -out cert.pem; } 2>/dev/null
   [ -f all.crt ] || cp /etc/ssl/certs/ca-certificates.crt all.crt; cat all.crt ca.pem > /etc/ssl/certs/ca-certificates.crt"

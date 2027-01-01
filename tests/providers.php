@@ -196,6 +196,14 @@ foreach ([
     $is("hetzner action $case", $want, $why(fn () => $hetzner()->create($zoneOfHetzner, $aimed)));
 }
 
+// bunny.net says itself whether it is asked for the domain, and 409 is only a moment to wait.
+$bunny = fn (): Provider => new (Provider::ALL['bunny'])(['token' => 'good-key-1234']);
+$control(['reset' => true, 'mode' => ['detected' => false]]);
+$is('bunny elsewhere', 'elsewhere', $bunny()->zone('games.test')->note);
+$control(['reset' => true, 'mode' => ['zonebusy' => true]]);
+$is('bunny busy', 'busy', $why(fn () => $bunny()->create($bunny()->zone('games.test'), new Rec('A', 'x.games.test', '192.0.2.1', 300))));
+$control(['reset' => true]);
+
 // Porkbun takes records for a domain that uses other name servers, and only warns.
 foreach (['its own' => [['curitiba.ns.porkbun.com.', 'Fortaleza.ns.porkbun.com'], null], 'elsewhere' => [['ada.ns.cloudflare.com', 'bob.ns.cloudflare.com'], 'elsewhere'], 'mixed' => [['curitiba.ns.porkbun.com', 'ada.ns.cloudflare.com'], 'elsewhere']] as $case => [$servers, $note]) {
     $fake(['*/domain/getNs/*' => Http::response(['status' => 'SUCCESS', 'ns' => $servers]), '*' => Http::response(['status' => 'SUCCESS', 'records' => []])]);

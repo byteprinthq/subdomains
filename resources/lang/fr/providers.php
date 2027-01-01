@@ -19,6 +19,12 @@ return [
         'three' => 'Les jetons de l’ancienne DNS Console ne fonctionnent plus.',
         'token' => 'Jeton API',
     ],
+    'bunny' => [
+        'one' => 'Ouvrez les réglages de votre compte, puis API.',
+        'two' => 'Copiez la clé API, ou créez-en une qui ne peut que lire et modifier les zones DNS.',
+        'three' => 'La clé principale donne accès à tout le compte : une clé réservée au DNS est plus sûre.',
+        'token' => 'Clé API',
+    ],
     'digitalocean' => [
         'one' => 'Choisissez Generate New Token.',
         'two' => 'Choisissez Custom Scopes et cochez sous domain create, read, update et delete.',

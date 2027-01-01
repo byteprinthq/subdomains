@@ -114,7 +114,7 @@
     gap: 10px;
     min-width: 0;
     min-height: 40px;
-    border-radius: 8px;
+    border-radius: var(--radius, 8px);
     color: var(--foreground);
     font-size: 1.0625rem;
     font-weight: 600;
@@ -203,11 +203,12 @@
     display: grid;
     gap: 8px;
     padding: 14px 16px 6px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 1px solid var(--box-line, var(--border)); background: var(--box-fill, transparent);
+    border-radius: var(--box, 10px);
     font-size: 0.875rem;
     line-height: 1.5;
 }
+.subs-guide > * { --box-fill: var(--box-inner); }
 .subs-guide ol {
     display: grid;
     gap: 6px;
@@ -225,16 +226,17 @@
     z-index: 5;
     bottom: 12px;
     padding: 12px;
-    border: 1px solid var(--border);
-    background: var(--card);
+    border: 1px solid var(--box-line, var(--border));
+    background: var(--box-fill, var(--card));
     animation: subs-in 180ms ease-out;
 }
+.subs-save[data-changed] > * { --box-fill: var(--box-inner); }
 .subs-save {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
-    border-radius: 12px;
+    border-radius: var(--box, 12px);
 }
 @keyframes subs-in {
     from {

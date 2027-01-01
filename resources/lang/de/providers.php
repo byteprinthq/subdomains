@@ -19,6 +19,12 @@ return [
         'three' => 'Tokens der alten DNS Console funktionieren nicht mehr.',
         'token' => 'API-Token',
     ],
+    'bunny' => [
+        'one' => 'Öffne die Einstellungen deines Kontos, dann API.',
+        'two' => 'Kopiere den API-Schlüssel oder lege einen an, der nur DNS-Zonen lesen und ändern darf.',
+        'three' => 'Der Hauptschlüssel erreicht alles im Konto, daher ist einer nur für DNS sicherer.',
+        'token' => 'API-Schlüssel',
+    ],
     'digitalocean' => [
         'one' => 'Wähle Generate New Token.',
         'two' => 'Wähle Custom Scopes und markiere bei domain create, read, update und delete.',

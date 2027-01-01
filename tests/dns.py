@@ -3,7 +3,7 @@
     python dns.py <cert.pem> <key.pem>
 
 TLS on 443, told apart by the name that was asked for: api.cloudflare.com, desec.io, api.hetzner.cloud, api.digitalocean.com,
-api.porkbun.com, eu.api.ovh.com. Plain HTTP on 8081: PowerDNS and /control for the tests.
+api.porkbun.com, eu.api.ovh.com, api.bunny.net. Plain HTTP on 8081: PowerDNS and /control for the tests.
 Keys: good-key-1234 may do all, read-key-1234 only read, else-key-1234 sees no zone, all others are wrong.
 """
 import hashlib, json, re, socket, ssl, struct, sys, threading, time
@@ -69,7 +69,7 @@ class Face(BaseHTTPRequestHandler):
             if mode.get('busy'):
                 raise Stop(429, self.error(host, 971, 'Please wait and consider throttling your request speed'), {'Retry-After': '120'})
             writes = self.command != 'GET' and not (host == 'api.porkbun.com' and ('/retrieve/' in self.where or '/getNs/' in self.where))
-            lost = (mode.get('lose') and self.command == 'POST') or (mode.get('loseall') and writes)
+            lost = (mode.get('lose') and (self.command == 'POST' or (self.command == 'PUT' and 'dnszone' in self.path))) or (mode.get('loseall') and writes)
             if mode.get('drop') and writes:
                 # Never arrives.
                 self.close_connection = True
@@ -80,7 +80,7 @@ class Face(BaseHTTPRequestHandler):
             deletes = self.command == 'DELETE' or '/dns/delete/' in self.where or any(one.get('changetype') == 'DELETE' for one in (self.data.get('rrsets') or [] if isinstance(self.data, dict) else []))
             if mode.get('nodelete') and deletes:
                 raise Stop(403, self.error(host, 10000, 'Not allowed to delete'))
-            face = {'api.cloudflare.com': self.cloudflare, 'desec.io': self.desec, 'api.hetzner.cloud': self.hetzner, 'api.digitalocean.com': self.digitalocean, 'api.porkbun.com': self.porkbun, 'eu.api.ovh.com': self.ovh}.get(host, self.powerdns)
+            face = {'api.cloudflare.com': self.cloudflare, 'desec.io': self.desec, 'api.hetzner.cloud': self.hetzner, 'api.digitalocean.com': self.digitalocean, 'api.porkbun.com': self.porkbun, 'eu.api.ovh.com': self.ovh, 'api.bunny.net': self.bunny}.get(host, self.powerdns)
             with lock:
                 status, body = face(writes)
             headers = getattr(self, 'more', {})
@@ -130,6 +130,8 @@ class Face(BaseHTTPRequestHandler):
             return {'detail': text}
         if host == 'api.porkbun.com':
             return {'status': 'ERROR', 'message': text}
+        if host == 'api.bunny.net':
+            return {'ErrorKey': 'x', 'Field': None, 'Message': text}
         return {'message': text, 'error': text}
 
     def key(self, given, writes, host, wrong=(401, 1000, 'Invalid API Token'), rights=(403, 10000, 'Authentication error')):
@@ -397,6 +399,37 @@ class Face(BaseHTTPRequestHandler):
         else:
             one.update(content=content(), ttl=max(600, d['ttl']), note=d.get('notes') if d.get('notes') is not None else one['note'])
         return 200, {'status': 'SUCCESS'}
+
+    def bunny(self, writes):
+        me, kinds = 'api.bunny.net', ['A', 'AAAA', 'CNAME', 'TXT', 'MX', 'R', 'F', 'P', 'SRV']
+        sees = self.key(self.headers.get('AccessKey'), writes, me)
+        parts, d, ids = self.where.strip('/').split('/'), self.data, {str(700 + i): name for i, name in enumerate(ZONES)}
+        if len(parts) == 1:
+            found = [{'Id': int(i), 'Domain': name, 'NameserversDetected': mode.get('detected', True)} for i, name in ids.items() if sees and self.q.get('search', '') in name] + ([{'Id': 9, 'Domain': 'not-' + self.q.get('search', '')}] if sees else [])
+            size, page = mode.get('page', int(self.q['perPage'])), int(self.q['page'])
+            return 200, {'Items': found[::-1][(page - 1) * size:page * size], 'HasMoreItems': page * size < len(found), 'TotalItems': len(found), 'CurrentPage': page}
+        zone = ids.get(parts[1])
+        if not zone or not sees:
+            raise Stop(404, self.error(me, 0, 'The requested DNS zone was not found'))
+        def show(one):
+            bits = one['content'].split(' ')
+            more = {'Priority': int(bits[0]), 'Weight': int(bits[1]), 'Port': int(bits[2]), 'Value': bits[3]} if one['type'] == 'SRV' else {'Priority': int(bits[0]), 'Value': bits[1]} if one['type'] == 'MX' else {'Value': one['content']}
+            return {'Id': int(one['id']), 'Type': kinds.index(one['type']), 'Name': one['host'].removesuffix(zone).rstrip('.'), 'Ttl': one['ttl'], 'Comment': one['note'] or None} | more
+        content = lambda: f"{d['Priority']} {d['Weight']} {d['Port']} {d['Value']}" if d['Type'] == 8 else d['Value']
+        if len(parts) == 2:
+            return 200, {'Id': int(parts[1]), 'Domain': zone, 'Records': [show(one) for one in self.inside(zone)]}
+        if mode.get('zonebusy'):
+            raise Stop(409, self.error(me, 0, 'The DNS Zone is being modified by another request.'))
+        if self.command == 'PUT' and len(parts) == 3:
+            return 201, show(add(kinds[d['Type']], self.full(d['Name'], zone), content(), d['Ttl'], d.get('Comment', '')))
+        one = records.get(parts[3])
+        if not one:
+            raise Stop(404, self.error(me, 0, 'The requested record was not found'))
+        if self.command == 'DELETE':
+            del records[one['id']]
+        else:
+            one.update(content=content(), ttl=d['Ttl'], note=d.get('Comment', ''))
+        return 204, None
 
     def ovh(self, writes):
         me = 'eu.api.ovh.com'

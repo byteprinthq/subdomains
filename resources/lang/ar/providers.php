@@ -19,6 +19,12 @@ return [
         'three' => 'لم تعد رموز DNS Console القديمة تعمل.',
         'token' => 'رمز API',
     ],
+    'bunny' => [
+        'one' => 'افتح إعدادات حسابك ثم API.',
+        'two' => 'انسخ مفتاح API، أو أنشئ مفتاحًا لا يقدر إلا على قراءة مناطق DNS وتعديلها.',
+        'three' => 'المفتاح الرئيسي يصل إلى كل ما في الحساب، لذلك فمفتاح خاص بـ DNS أكثر أمانًا.',
+        'token' => 'مفتاح API',
+    ],
     'digitalocean' => [
         'one' => 'اختر Generate New Token.',
         'two' => 'اختر Custom Scopes وحدد تحت domain الخيارات create وread وupdate وdelete.',

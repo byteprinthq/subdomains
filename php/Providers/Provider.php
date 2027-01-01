@@ -24,6 +24,7 @@ abstract class Provider
         'cloudflare' => Cloudflare::class,
         'desec' => Desec::class,
         'hetzner' => Hetzner::class,
+        'bunny' => Bunny::class,
         'digitalocean' => DigitalOcean::class,
         'porkbun' => Porkbun::class,
         'ovh' => Ovh::class,

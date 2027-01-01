@@ -19,6 +19,12 @@ return [
         'three' => '旧版 DNS Console 的令牌已不能使用。',
         'token' => 'API 令牌',
     ],
+    'bunny' => [
+        'one' => '打开账户设置，然后选择 API。',
+        'two' => '复制 API 密钥，或创建一个只能读取和更新 DNS 区域的密钥。',
+        'three' => '主密钥可以访问账户中的所有内容，因此仅用于 DNS 的密钥更安全。',
+        'token' => 'API 密钥',
+    ],
     'digitalocean' => [
         'one' => '选择 Generate New Token。',
         'two' => '选择 Custom Scopes，并在 domain 下勾选 create、read、update 和 delete。',

@@ -27,6 +27,7 @@ use Subdomains\Name;
 require '/app/vendor/autoload.php';
 $app = require '/app/bootstrap/app.php';
 $kernel = $app->make(Kernel::class);
+$app->instance('request', Request::create('/'));
 $kernel->bootstrap();
 $app->bind(Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class, fn () => new class
 {

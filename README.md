@@ -17,7 +17,7 @@ Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent
 
 **For the owner**, Admin, Subdomains:
 
-- As many domains as you like, each at its own DNS provider: **Cloudflare, deSEC, Hetzner, DigitalOcean, Porkbun, OVHcloud (Europe) and PowerDNS**.
+- As many domains as you like, each at its own DNS provider: **Cloudflare, deSEC, Hetzner, bunny.net, DigitalOcean, Porkbun, OVHcloud (Europe) and PowerDNS**.
 - A guide to the key with the least rights, and a test before anything is saved. It finds the domain, reads, makes one record and removes it, and says which right is missing.
   Should the test record not go away, its name is shown and Subdomains keeps trying to remove it.
 - One button that takes every record away, for the day you no longer want them.
@@ -121,8 +121,8 @@ Domains and their keys are only for administrators. Keys are stored encrypted an
 
 Only what is needed for the records, only to the provider you chose, only from the panel and never from a browser:
 
-- The key, the names, the addresses they lead to and the port. At Cloudflare, Porkbun and Hetzner also a note such as "Bloxent Subdomains, name 12, 5f0c..." at each record.
-- `api.cloudflare.com`, `desec.io`, `api.hetzner.cloud`, `api.digitalocean.com`, `api.porkbun.com`, `eu.api.ovh.com`, or the address of your PowerDNS. That address needs `https`, because the key may do everything there. `http` works only for a server on the
+- The key, the names, the addresses they lead to and the port. At Cloudflare, Porkbun, Hetzner and bunny.net also a note such as "Bloxent Subdomains, name 12, 5f0c..." at each record.
+- `api.cloudflare.com`, `desec.io`, `api.hetzner.cloud`, `api.bunny.net`, `api.digitalocean.com`, `api.porkbun.com`, `eu.api.ovh.com`, or the address of your PowerDNS. That address needs `https`, because the key may do everything there. `http` works only for a server on the
   same machine (`localhost`, `127.0.0.1`, `host.docker.internal`) and only after you allowed it: the key is then sent as readable text.
 - DNS questions to the name servers of your domain while somebody looks at a page.
 
@@ -131,7 +131,7 @@ Names in DNS are public. Anybody can see where they lead.
 ## Good to know
 
 - **Records that others made are never changed or removed.** Subdomains writes down each record before it makes it and touches no other. If something stands in the way, it says so and waits.
-- **When an answer of the provider gets lost,** it is not clear whether a record was made. At Cloudflare, Porkbun and Hetzner the note at the record settles it. deSEC, DigitalOcean, OVHcloud
+- **When an answer of the provider gets lost,** it is not clear whether a record was made. At Cloudflare, Porkbun, Hetzner and bunny.net the note at the record settles it. deSEC, DigitalOcean, OVHcloud
   and PowerDNS keep no such note: if a record like it is there afterwards, nothing is touched and you are asked under Admin, Subdomains whether it is ours.
 - deSEC and PowerDNS have no numbers for records either. If you delete a record of Subdomains there and make exactly the same one again by hand, it counts as the record of Subdomains.
 - **It puts itself right.** Every minute it looks for servers that changed, were deleted or moved. Every six hours it compares all records with the provider. If the provider does not answer, it waits and goes on later.
